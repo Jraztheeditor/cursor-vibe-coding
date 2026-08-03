@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cash App Spending Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Cash App Spending Tracker</h1>
+    <div class="topbar-actions">
+      <span id="sync-status" class="sync-status">Not synced yet</span>
+      <button id="sync-now-btn" class="btn">Sync now</button>
+      <button id="settings-btn" class="btn btn-secondary">Settings</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="stat-row">
+      <div class="stat-card" id="pool-card">
+        <div class="stat-label">Budget pool</div>
+        <div class="stat-value" id="pool-value">$0.00</div>
+        <div class="stat-sub">Unused daily budget rolls in here; overspending draws it down.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Today's budget</div>
+        <div class="stat-value" id="today-budget-value">$0.00</div>
+        <div class="stat-sub" id="today-sub">Spent $0.00 so far today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Today's variance</div>
+        <div class="stat-value" id="today-variance-value">$0.00</div>
+        <div class="stat-sub">Positive = under budget, negative = over</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Daily history</h2>
+      <p class="empty-hint" id="empty-hint">
+        No transactions yet. Open Settings, connect Gmail, then click "Sync now".
+      </p>
+      <div id="day-list" class="day-list"></div>
+    </section>
+  </main>
+
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button id="close-settings-btn" class="btn btn-secondary">Close</button>
+      </div>
+
+      <section class="settings-section">
+        <h3>Daily budget</h3>
+        <label>
+          Daily budget ($)
+          <input type="number" id="daily-budget-input" min="0" step="0.01" />
+        </label>
+        <button id="save-budget-btn" class="btn">Save budget</button>
+        <span id="budget-status" class="field-status"></span>
+      </section>
+
+      <section class="settings-section">
+        <h3>Gmail connection</h3>
+        <p class="hint">
+          Cash App has no personal API, so this app reads Cash App's transaction e-mails out of your
+          Gmail via IMAP. Use a Gmail
+          <strong>App Password</strong> (requires 2-Step Verification on your Google account) &mdash;
+          never your normal Gmail password. Generate one at
+          <code>myaccount.google.com/apppasswords</code>. It's stored encrypted via macOS Keychain, never
+          in plain text.
+        </p>
+        <div id="connection-status" class="field-status"></div>
+        <label>
+          Gmail address
+          <input type="email" id="gmail-email-input" placeholder="you@gmail.com" />
+        </label>
+        <label>
+          App Password
+          <input type="password" id="gmail-app-password-input" placeholder="16-character app password" />
+        </label>
+        <div class="button-row">
+          <button id="save-credentials-btn" class="btn">Save &amp; test connection</button>
+          <button id="clear-credentials-btn" class="btn btn-danger">Disconnect</button>
+        </div>
+        <span id="credentials-status" class="field-status"></span>
+      </section>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

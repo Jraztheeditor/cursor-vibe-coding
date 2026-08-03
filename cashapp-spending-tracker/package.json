@@ -1,0 +1,18 @@
+{
+  "name": "cashapp-spending-tracker",
+  "version": "0.1.0",
+  "description": "Local macOS desktop app that tracks daily Cash App spending vs. budget by parsing Cash App transaction emails from Gmail.",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/parser.test.js"
+  },
+  "dependencies": {
+    "imapflow": "^1.0.171",
+    "mailparser": "^3.7.1"
+  },
+  "devDependencies": {
+    "electron": "^31.3.1"
+  }
+}
